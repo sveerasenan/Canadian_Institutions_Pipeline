@@ -1,0 +1,27 @@
+# ── Core HTTP & parsing ────────────────────────────────────────────────────────
+httpx>=0.27.0
+requests>=2.31.0          # kept as fallback / test utility
+beautifulsoup4>=4.12.0
+lxml>=5.2.0               # fast HTML parser for BeautifulSoup
+playwright>=1.49.0        # optional JS-render fallback for SPA websites
+
+# ── Data & validation ─────────────────────────────────────────────────────────
+pandas>=2.2.0
+pydantic>=2.7.0
+
+# ── Fuzzy matching ─────────────────────────────────────────────────────────────
+rapidfuzz>=3.9.0
+
+# ── Resilience / retry ────────────────────────────────────────────────────────
+tenacity>=8.3.0
+
+# ── UI ────────────────────────────────────────────────────────────────────────
+streamlit>=1.35.0
+
+# ── AI enrichment (Gemini + OpenAI) ─────────────────────────────────────────
+google-genai>=1.0.0
+openai>=1.0.0
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest>=8.2.0
+pytest-cov>=5.0.0

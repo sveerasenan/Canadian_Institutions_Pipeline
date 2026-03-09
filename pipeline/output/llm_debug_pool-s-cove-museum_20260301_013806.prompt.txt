@@ -1,0 +1,59 @@
+You are an expert data classifier and contact extractor for Canadian cultural institutions.
+
+For each institution in the JSON array below, perform TWO tasks in a single response:
+
+TASK 1 – CLASSIFY (use ONLY values from the allowed lists):
+  - "category"     – from the Category list
+  - "subcategory1" – from the Subcategory1 list
+  - "subcategory2" – from the Subcategory2 list
+
+TASK 2 – EXTRACT CONTACTS (from "website_text", which may be either detailed
+    scraped website context OR minimal context with only institution name and
+    province; also use "website_url" and general knowledge if text is limited):
+  - "contact_first_name"  : first name of the primary contact person
+  - "contact_last_name"   : last name of the primary contact person
+  - "designation"         : job title (e.g. Director, Curator, Board Member,
+                            President, Vice President, CEO, Chair, Treasurer)
+  - "direct_email"        : PERSONAL/DIRECT email of the contact person;
+                            prefer a named/personal address (e.g. john@museum.ca)
+                            over a generic one (info@, contact@, etc.)
+  - "phone_number"        : phone formatted as (XXX) XXX-XXXX
+  - "phone_extension"     : numeric extension if present, else ""
+  - "facebook_url"        : full Facebook page URL if found (e.g. https://www.facebook.com/museumname)
+  - "latitude"            : decimal latitude (null if unknown)
+  - "longitude"           : decimal longitude (null if unknown)
+  - "website"             : full URL including https://
+  - "additional_emails"   : list of any OTHER email addresses found (not the
+                            primary); if the only email is a generic one and a
+                            personal email exists, the generic one goes here
+  - "additional_phones"   : list of any OTHER phone numbers found (not the primary), formatted as (XXX) XXX-XXXX
+  - "additional_websites" : list of any OTHER website URLs found (not the primary)
+
+ALLOWED CLASSIFICATION LISTS
+Category list: ["Museums", "Art Galleries", "Zoos", "Aquariums", "Botanical Gardens", "Archives", "Heritage Sites", "Hospitality", "Commerce", "Tour Operators"]
+Subcategory1 list: ["Architecture Museums", "Art Museums", "Botanical Gardens", "Children's Museums", "Contemporary and Digital Museums", "Dining & Food Services", "Ethnography & Anthropology", "Government & Civic", "History Museums", "Hostels & Budget Lodging", "Hotels & Accommodations", "Indigenous & Cultural Centres", "Memorial & Historical Sites", "Natural History", "Outdoor Museums & Heritage Parks", "Retail & Shopping", "Science & Technology", "Science Centres", "Specialized Lodging", "Specialized Museums", "Specialized Tours", "Tour Services", "Travel Agencies", "Zoos & Aquariums"]
+Subcategory2 list: ["Fine Arts", "Contemporary Art", "Modern Art", "Classical Art", "Sculpture", "Painting", "Photography", "Crafts and Decorative Arts", "National History", "Regional/Local History", "Cultural History", "Social History", "Military History", "Biographical", "Natural Sciences", "Physical Sciences", "Life Sciences", "Engineering", "Innovation and Invention", "Space Exploration", "Technology Exhibits", "Zoology", "Botany", "Geology", "Paleontology", "Ecology", "Environmental Studies", "Cultural Anthropology", "Archaeology", "Indigenous Cultures", "Folk Art and Traditions", "Ethnographic Collections", "Interactive Exhibits", "Educational Experiences", "Hands-on Learning", "Edutainment", "Family-Friendly Attractions", "Transportation", "Aviation", "Maritime", "Automotive", "Sports", "Music", "Performing Arts", "Fashion and Textiles", "Historic Buildings", "Monuments", "Battlefields", "Heritage Sites", "Presidential Libraries", "Zoological Parks", "Marine Life Exhibits", "Exotic Animal Collections", "Conservation and Research", "Themed Gardens", "Plant Collections", "Greenhouses", "Educational Trails", "Hands-on Demonstrations", "Experimental Learning", "Planetariums", "First Nations Exhibits", "M\u00e9tis Cultural Displays", "Inuit Art and Traditions", "Multicultural Celebrations", "Historic Architecture", "Modern Architecture", "Urban Design", "Landscape Architecture", "Interior Design", "Architectural Models and Drawings", "Living History Farms", "Pioneer Villages", "Open-Air Exhibitions", "Reconstructed Historic Sites", "Virtual Exhibitions", "Interactive Installations", "Immersive Experiences", "Multimedia Displays"]
+
+RULES
+- Classification: use ONLY values from the allowed lists. Do not invent new values.
+- Contacts: return "" for any field you cannot find. Return null for lat/lon if unknown.
+- Do NOT fabricate emails, phone numbers, or contact names.
+- Keep the "name" field unchanged from the input.
+- Respond with ONLY a valid JSON array. No commentary, no markdown fences.
+
+INPUT:
+[
+  {
+    "name": "Pool's Cove Museum",
+    "province": "Newfoundland and Labrador",
+    "existing_category": "Museums",
+    "website_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810000203&geocode=A000210",
+    "osm_tags": {
+      "name": "Pool's Cove Museum",
+      "tourism": "museum"
+    },
+    "website_text": "Institution: Pool's Cove Museum\nOfficial website: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810000203&geocode=A000210\nProvince/City: Newfoundland and Labrador\n\nContact people found:\n(none)\n\nDirect emails found: infostats@statcan.gc.ca, STATCAN.mediahotline-ligneinfomedias.STATCAN@statcan.gc.ca\nGeneric emails found: (none)\nPhone: (981) 000-0201\nExtension: (none)\nAddress: K1A 0T6\n\nSocial links:\n- Facebook: https://www.facebook.com/StatisticsCanada\n- Instagram: statcan_eng\n- X: @statcan_eng\n- YouTube: statisticscanada\n\nAbout (short):\nThis table presents the 2021 and 2016 population and dwelling counts, land area, population density and population ranking for the census divisions and census subdivisions at both the national and provincial or territorial levels by a selected province or territory, as well as the percentage change in the population and dwelling counts between 2016 and 2021.\nKeywords: Municipal and local data"
+  }
+]
+
+OUTPUT (JSON array only):

@@ -1,0 +1,16 @@
+[theme]
+# Primary color — used for buttons (type="primary"), toggle on-state,
+# multiselect tags, progress bar, and other interactive accent elements.
+primaryColor = "#1565C0"
+
+# App background
+backgroundColor = "#FFFFFF"
+
+# Sidebar background
+secondaryBackgroundColor = "#F0F4F8"
+
+# Body text
+textColor = "#1A1A1A"
+
+# Code / monospace font
+font = "sans serif"

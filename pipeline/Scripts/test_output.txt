@@ -1,0 +1,345 @@
+﻿python : 17:28:09  DEBUG     processing.enrichment  enrich_institution called 
+for 'Plum Coulee Prairie View Elevator Museum' (province='Manitoba', 
+website_url='')
+At line:1 char:1
++ python test_enrich_single.py 2>&1 | Out-File -FilePath test_output.tx ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (17:28:09  DEBUG...website_url='') 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+17:28:09  DEBUG     processing.enrichment  No scrape_url for Manitoba 
+institution 'Plum Coulee Prairie View Elevator Museum', calling Travel 
+Manitoba discovery
+17:28:09  DEBUG     processing.enrichment  Travel Manitoba slug variations for 
+'Plum Coulee Prairie View Elevator Museum': 
+['plum-coulee-prairie-view-elevator-museum', 
+'coulee-prairie-view-elevator-museum', 'couleeprairieviewelevatormuseum', 
+'prairieviewelevatormuseum']
+17:28:09  DEBUG     processing.enrichment  Trying Travel Manitoba URL for 
+'Plum Coulee Prairie View Elevator Museum': https://www.travelmanitoba.com/dire
+ctory/plum-coulee-prairie-view-elevator-museum/
+17:28:09  DEBUG     httpcore.connection  connect_tcp.started 
+host='www.travelmanitoba.com' port=443 local_address=None timeout=15 
+socket_options=None
+17:28:10  DEBUG     httpcore.connection  connect_tcp.complete 
+return_value=<httpcore._backends.sync.SyncStream object at 0x000001F21309B0E0>
+17:28:10  DEBUG     httpcore.connection  start_tls.started 
+ssl_context=<ssl.SSLContext object at 0x000001F212EA4710> 
+server_hostname='www.travelmanitoba.com' timeout=15
+17:28:10  DEBUG     httpcore.connection  start_tls.complete 
+return_value=<httpcore._backends.sync.SyncStream object at 0x000001F213065E50>
+17:28:10  DEBUG     httpcore.http11  send_request_headers.started 
+request=<Request [b'GET']>
+17:28:10  DEBUG     httpcore.http11  send_request_headers.complete
+17:28:10  DEBUG     httpcore.http11  send_request_body.started 
+request=<Request [b'GET']>
+17:28:10  DEBUG     httpcore.http11  send_request_body.complete
+17:28:10  DEBUG     httpcore.http11  receive_response_headers.started 
+request=<Request [b'GET']>
+17:28:10  DEBUG     httpcore.http11  receive_response_headers.complete 
+return_value=(b'HTTP/1.1', 404, b'Not Found', [(b'Server', b'nginx-rc'), 
+(b'Date', b'Sun, 22 Feb 2026 01:28:12 GMT'), (b'Content-Type', b'text/html; 
+charset=UTF-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', 
+b'keep-alive'), (b'Vary', b'Accept-Encoding'), (b'Strict-Transport-Security', 
+b'max-age=31536000'), (b'X-Content-Type-Options', b'nosniff'), 
+(b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Xss-Protection', b'1; mode=block'), 
+(b'X-Powered-By', b'Craft CMS'), (b'Set-Cookie', b'CRAFT_CSRF_TOKEN=538f452f043
+640e85c891b224020a4b7eb0271274788077373fad6fe3e7cf12aa%3A2%3A%7Bi%3A0%3Bs%3A16%
+3A%22CRAFT_CSRF_TOKEN%22%3Bi%3A1%3Bs%3A40%3A%22w61CSHcD2RmywMfTktFazuif9zNZjDhQ
+2TJFIR4v%22%3B%7D; path=/; secure; HttpOnly'), (b'Content-Security-Policy', 
+b'upgrade-insecure-requests;'), (b'Cache-Control', b'max-age=1, private, 
+must-revalidate'), (b'Strict-Transport-Security', b'max-age=31536000'), 
+(b'Content-Encoding', b'gzip')])
+17:28:10  INFO      httpx  HTTP Request: GET https://www.travelmanitoba.com/dir
+ectory/plum-coulee-prairie-view-elevator-museum/ "HTTP/1.1 404 Not Found"
+17:28:10  DEBUG     httpcore.http11  receive_response_body.started 
+request=<Request [b'GET']>
+17:28:10  DEBUG     httpcore.http11  receive_response_body.complete
+17:28:10  DEBUG     httpcore.http11  response_closed.started
+17:28:10  DEBUG     httpcore.http11  response_closed.complete
+17:28:10  DEBUG     processing.enrichment  Fetch failed for https://www.travelm
+anitoba.com/directory/plum-coulee-prairie-view-elevator-museum/: Client error 
+'404 Not Found' for url 'https://www.travelmanitoba.com/directory/plum-coulee-p
+rairie-view-elevator-museum/'
+For more information check: 
+https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+17:28:10  DEBUG     asyncio  Using proactor: IocpProactor
+17:28:17  DEBUG     processing.enrichment  Travel Manitoba found with slug 
+'plum-coulee-prairie-view-elevator-museum' for 'Plum Coulee Prairie View 
+Elevator Museum'
+17:28:18  DEBUG     httpcore.connection  close.started
+17:28:18  DEBUG     httpcore.connection  close.complete
+17:28:18  DEBUG     httpcore.connection  connect_tcp.started 
+host='en.wikipedia.org' port=443 local_address=None timeout=20 
+socket_options=None
+17:28:18  DEBUG     httpcore.connection  connect_tcp.complete 
+return_value=<httpcore._backends.sync.SyncStream object at 0x000001F213D2C7D0>
+17:28:18  DEBUG     httpcore.connection  start_tls.started 
+ssl_context=<ssl.SSLContext object at 0x000001F212EA4710> 
+server_hostname='en.wikipedia.org' timeout=20
+17:28:18  DEBUG     httpcore.connection  start_tls.complete 
+return_value=<httpcore._backends.sync.SyncStream object at 0x000001F213073100>
+17:28:18  DEBUG     httpcore.http11  send_request_headers.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  send_request_headers.complete
+17:28:18  DEBUG     httpcore.http11  send_request_body.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  send_request_body.complete
+17:28:18  DEBUG     httpcore.http11  receive_response_headers.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  receive_response_headers.complete 
+return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Sun, 22 Feb 2026 01:28:20 
+GMT'), (b'server', b'mw-api-ext.codfw.main-76466597fc-6gjz2'), 
+(b'x-content-type-options', b'nosniff'), (b'x-search-id', 
+b'5zil80wq2iy9sahvepylrxcbg'), (b'content-security-policy', b"default-src 
+'self'; script-src 'none'; object-src 'none'"), (b'x-frame-options', b'DENY'), 
+(b'content-disposition', b'inline; filename=api-result.json'), 
+(b'cache-control', b'private, must-revalidate, max-age=0'), (b'content-type', 
+b'application/json; charset=utf-8'), (b'content-encoding', b'gzip'), (b'age', 
+b'0'), (b'x-cache', b'cp4037 miss, cp4037 pass'), (b'x-cache-status', 
+b'pass'), (b'server-timing', b'cache;desc="pass", host;desc="cp4037"'), 
+(b'strict-transport-security', b'max-age=106384710; includeSubDomains; 
+preload'), (b'report-to', b'{ "group": "wm_nel", "max_age": 604800, 
+"endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w
+3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
+ }] }'), (b'nel', b'{ "report_to": "wm_nel", "max_age": 604800, 
+"failure_fraction": 0.05, "success_fraction": 0.0}'), (b'set-cookie', 
+b'WMF-Last-Access=22-Feb-2026;Path=/;HttpOnly;secure;Expires=Thu, 26 Mar 2026 
+00:00:00 GMT'), (b'set-cookie', b'WMF-Last-Access-Global=22-Feb-2026;Path=/;Dom
+ain=.wikipedia.org;HttpOnly;secure;Expires=Thu, 26 Mar 2026 00:00:00 GMT'), 
+(b'x-client-ip', b'2600:1700:6921:5c10:a86e:beba:54ae:4f6e'), (b'vary', b'Accep
+t-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorizatio
+n,User-Agent'), (b'set-cookie', 
+b'GeoIP=US:CA:El_Dorado_Hills:38.68:-121.07:v4; Path=/; secure; 
+Domain=.wikipedia.org'), (b'set-cookie', 
+b'NetworkProbeLimit=0.001;Path=/;Secure;SameSite=None;Max-Age=3600'), 
+(b'set-cookie', b'WMF-Uniq=SNyQH5y9fFmMN9V6BBcxvgMPAAAAAFvdTtjoDch-_9dJLfCe-qWL
+qlrd1BRygUsg;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameSite=None;Expires
+=Mon, 22 Feb 2027 00:00:00 GMT'), (b'content-length', b'330'), 
+(b'x-request-id', b'1dde72fd-1849-4b8e-a31f-c3d942477dae'), (b'x-analytics', 
+b'')])
+17:28:18  INFO      httpx  HTTP Request: GET https://en.wikipedia.org/w/api.php
+?action=query&list=search&srsearch=%22Plum+Coulee+Prairie+View+Elevator+Museum%
+22+Manitoba+museum&srlimit=5&format=json "HTTP/1.1 200 OK"
+17:28:18  DEBUG     httpcore.http11  receive_response_body.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  receive_response_body.complete
+17:28:18  DEBUG     httpcore.http11  response_closed.started
+17:28:18  DEBUG     httpcore.http11  response_closed.complete
+17:28:18  DEBUG     httpcore.http11  send_request_headers.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  send_request_headers.complete
+17:28:18  DEBUG     httpcore.http11  send_request_body.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  send_request_body.complete
+17:28:18  DEBUG     httpcore.http11  receive_response_headers.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  receive_response_headers.complete 
+return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Sun, 22 Feb 2026 01:28:20 
+GMT'), (b'server', b'mw-api-ext.codfw.main-76466597fc-wjvv9'), 
+(b'x-content-type-options', b'nosniff'), (b'content-security-policy', 
+b"default-src 'self'; script-src 'none'; object-src 'none'"), 
+(b'x-frame-options', b'DENY'), (b'content-disposition', b'inline; 
+filename=api-result.json'), (b'cache-control', b'private, must-revalidate, 
+max-age=0'), (b'content-type', b'application/json; charset=utf-8'), 
+(b'content-encoding', b'gzip'), (b'age', b'0'), (b'x-cache', b'cp4037 miss, 
+cp4037 pass'), (b'x-cache-status', b'pass'), (b'server-timing', 
+b'cache;desc="pass", host;desc="cp4037"'), (b'strict-transport-security', 
+b'max-age=106384710; includeSubDomains; preload'), (b'report-to', b'{ "group": 
+"wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wik
+imedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/repo
+rtingapi/network_error/1.0.0" }] }'), (b'nel', b'{ "report_to": "wm_nel", 
+"max_age": 604800, "failure_fraction": 0.05, "success_fraction": 0.0}'), 
+(b'x-client-ip', b'2600:1700:6921:5c10:a86e:beba:54ae:4f6e'), (b'vary', b'Accep
+t-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorizatio
+n,User-Agent'), (b'set-cookie', b'WMF-Uniq=SNyQH5y9fFmMN9V6BBcxvgMPAAEBAFvd22F6
+Rt4TJuC8blnzBtT4Ba5mS-qWYkoM;Domain=.wikipedia.org;Path=/;HttpOnly;secure;SameS
+ite=None;Expires=Mon, 22 Feb 2027 00:00:00 GMT'), (b'transfer-encoding', 
+b'chunked'), (b'x-request-id', b'8739a67c-ef82-4196-a309-9bf251dd36fb'), 
+(b'x-analytics', b'')])
+17:28:18  INFO      httpx  HTTP Request: GET https://en.wikipedia.org/w/api.php
+?action=query&titles=List+of+museums+in+Manitoba&prop=extlinks%7Cpageprops&elli
+mit=50&redirects=1&format=json "HTTP/1.1 200 OK"
+17:28:18  DEBUG     httpcore.http11  receive_response_body.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  receive_response_body.complete
+17:28:18  DEBUG     httpcore.http11  response_closed.started
+17:28:18  DEBUG     httpcore.http11  response_closed.complete
+17:28:18  DEBUG     httpcore.connection  connect_tcp.started 
+host='www.museumsmanitoba.com' port=80 local_address=None timeout=15 
+socket_options=None
+17:28:18  DEBUG     httpcore.connection  connect_tcp.complete 
+return_value=<httpcore._backends.sync.SyncStream object at 0x000001F2139C4FC0>
+17:28:18  DEBUG     httpcore.http11  send_request_headers.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  send_request_headers.complete
+17:28:18  DEBUG     httpcore.http11  send_request_body.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  send_request_body.complete
+17:28:18  DEBUG     httpcore.http11  receive_response_headers.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  receive_response_headers.complete 
+return_value=(b'HTTP/1.1', 302, b'Moved Temporarily', [(b'Content-Type', 
+b'text/html; charset=UTF-8'), (b'Location', 
+b'https://www.museumsmanitoba.com/'), (b'Server', b'Microsoft-IIS/8.5'), 
+(b'X-Powered-By', b'ASP.NET'), (b'X-Powered-By-Plesk', b'PleskWin'), (b'Date', 
+b'Sun, 22 Feb 2026 01:28:19 GMT'), (b'Content-Length', b'155')])
+17:28:18  INFO      httpx  HTTP Request: GET http://www.museumsmanitoba.com/ 
+"HTTP/1.1 302 Moved Temporarily"
+17:28:18  DEBUG     httpcore.http11  receive_response_body.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  receive_response_body.complete
+17:28:18  DEBUG     httpcore.http11  response_closed.started
+17:28:18  DEBUG     httpcore.http11  response_closed.complete
+17:28:18  DEBUG     httpcore.connection  connect_tcp.started 
+host='www.museumsmanitoba.com' port=443 local_address=None timeout=15 
+socket_options=None
+17:28:18  DEBUG     httpcore.connection  connect_tcp.complete 
+return_value=<httpcore._backends.sync.SyncStream object at 0x000001F213D17530>
+17:28:18  DEBUG     httpcore.connection  start_tls.started 
+ssl_context=<ssl.SSLContext object at 0x000001F212EA4710> 
+server_hostname='www.museumsmanitoba.com' timeout=15
+17:28:18  DEBUG     httpcore.connection  start_tls.complete 
+return_value=<httpcore._backends.sync.SyncStream object at 0x000001F2130A9BF0>
+17:28:18  DEBUG     httpcore.http11  send_request_headers.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  send_request_headers.complete
+17:28:18  DEBUG     httpcore.http11  send_request_body.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  send_request_body.complete
+17:28:18  DEBUG     httpcore.http11  receive_response_headers.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  receive_response_headers.complete 
+return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'text/html'), 
+(b'Content-Encoding', b'gzip'), (b'Vary', b'Accept-Encoding'), (b'Server', 
+b'Microsoft-IIS/8.5'), (b'X-Powered-By', b'ASP.NET'), (b'X-Powered-By-Plesk', 
+b'PleskWin'), (b'Date', b'Sun, 22 Feb 2026 01:28:19 GMT'), (b'Content-Length', 
+b'9749')])
+17:28:18  INFO      httpx  HTTP Request: GET https://www.museumsmanitoba.com/ 
+"HTTP/1.1 200 OK"
+17:28:18  DEBUG     httpcore.http11  receive_response_body.started 
+request=<Request [b'GET']>
+17:28:18  DEBUG     httpcore.http11  receive_response_body.complete
+17:28:18  DEBUG     httpcore.http11  response_closed.started
+17:28:18  DEBUG     httpcore.http11  response_closed.complete
+17:28:18  DEBUG     processing.enrichment  Discovered contact page for 'Plum 
+Coulee Prairie View Elevator Museum': 
+http://www.museumsmanitoba.com/en/contact-us
+17:28:19  DEBUG     httpcore.http11  send_request_headers.started 
+request=<Request [b'GET']>
+17:28:19  DEBUG     httpcore.http11  send_request_headers.complete
+17:28:19  DEBUG     httpcore.http11  send_request_body.started 
+request=<Request [b'GET']>
+17:28:19  DEBUG     httpcore.http11  send_request_body.complete
+17:28:19  DEBUG     httpcore.http11  receive_response_headers.started 
+request=<Request [b'GET']>
+17:28:20  DEBUG     httpcore.http11  receive_response_headers.complete 
+return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'text/html'), 
+(b'Content-Encoding', b'gzip'), (b'Vary', b'Accept-Encoding'), (b'Server', 
+b'Microsoft-IIS/8.5'), (b'X-Powered-By', b'ASP.NET'), (b'X-Powered-By-Plesk', 
+b'PleskWin'), (b'Date', b'Sun, 22 Feb 2026 01:28:21 GMT'), (b'Content-Length', 
+b'15337')])
+17:28:20  INFO      httpx  HTTP Request: GET 
+http://www.museumsmanitoba.com/en/contact-us "HTTP/1.1 200 OK"
+17:28:20  DEBUG     httpcore.http11  receive_response_body.started 
+request=<Request [b'GET']>
+17:28:20  DEBUG     httpcore.http11  receive_response_body.complete
+17:28:20  DEBUG     httpcore.http11  response_closed.started
+17:28:20  DEBUG     httpcore.http11  response_closed.complete
+17:28:20  DEBUG     processing.enrichment  Fetched contact page (15313 chars)
+17:28:20  DEBUG     processing.enrichment  Discovered about page for 'Plum 
+Coulee Prairie View Elevator Museum': 
+http://www.museumsmanitoba.com/en/about-museums-top-level
+17:28:21  DEBUG     httpcore.http11  send_request_headers.started 
+request=<Request [b'GET']>
+17:28:21  DEBUG     httpcore.http11  send_request_headers.complete
+17:28:21  DEBUG     httpcore.http11  send_request_body.started 
+request=<Request [b'GET']>
+17:28:21  DEBUG     httpcore.http11  send_request_body.complete
+17:28:21  DEBUG     httpcore.http11  receive_response_headers.started 
+request=<Request [b'GET']>
+17:28:21  DEBUG     httpcore.http11  receive_response_headers.complete 
+return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'text/html'), 
+(b'Content-Encoding', b'gzip'), (b'Vary', b'Accept-Encoding'), (b'Server', 
+b'Microsoft-IIS/8.5'), (b'X-Powered-By', b'ASP.NET'), (b'X-Powered-By-Plesk', 
+b'PleskWin'), (b'Date', b'Sun, 22 Feb 2026 01:28:23 GMT'), (b'Content-Length', 
+b'9203')])
+17:28:21  INFO      httpx  HTTP Request: GET 
+http://www.museumsmanitoba.com/en/about-museums-top-level "HTTP/1.1 200 OK"
+17:28:21  DEBUG     httpcore.http11  receive_response_body.started 
+request=<Request [b'GET']>
+17:28:21  DEBUG     httpcore.http11  receive_response_body.complete
+17:28:21  DEBUG     httpcore.http11  response_closed.started
+17:28:21  DEBUG     httpcore.http11  response_closed.complete
+17:28:21  DEBUG     processing.enrichment  Fetched about page (9179 chars)
+17:28:36  DEBUG     processing.enrichment  Emails extracted for 'Plum Coulee 
+Prairie View Elevator Museum': 8 personal (['amm@mts.net', 
+'members@museumsmanitoba.com']), 1 generic (['info@museumsmanitoba.com'])
+17:28:36  DEBUG     processing.enrichment  Facebook extracted for 'Plum Coulee 
+Prairie View Elevator Museum': https://www.facebook.com/tr
+17:28:38  DEBUG     httpcore.connection  close.started
+17:28:38  DEBUG     httpcore.connection  close.complete
+17:28:38  DEBUG     httpcore.connection  close.started
+17:28:38  DEBUG     httpcore.connection  close.complete
+17:28:38  DEBUG     httpcore.connection  close.started
+17:28:38  DEBUG     httpcore.connection  close.complete
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Institution
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Name       : Plum Coulee Prairie View Elevator Museum
+  Website    : 
+  Category   : Museums
+  Province   : Manitoba
+  Fetch mode : rendered (Playwright fallback enabled)
+  Playwright     : Available
+
+======================================================================
+  No website URL provided - skipping Steps 1-5
+  Jumping to Step 6 (Full enrichment with Travel Manitoba discovery)
+======================================================================
+
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Step 6 ΓÇô Full enrich_institution() result
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  contact_first_name : ''
+  contact_last_name  : ''
+  designation        : ''
+  direct_email       : 'amm@mts.net'
+  phone_number       : '(204) 947-1782'
+  phone_extension    : ''
+  facebook_url       : 'https://www.facebook.com/tr'
+  status             : 'Silver'
+  comments           : 'Alt emails: members@museumsmanitoba.com, training@museumsmanitoba.com, newsletter@museumsmanitoba.com, conservator@museumsmanitoba.com, database@museumsmanitoba.com, databaseIT@museumsmanitoba.com, director@museumsmanitoba.com, info@museumsmanitoba.com; Alt phones: (204) 942-3749; (204) 942-3749; (204) 942-3749; (204) 942-3749; (204) 942-3749'
+  website_url (after): 'http://www.museumsmanitoba.com/'
+
+  ΓöÇΓöÇ website_text sent to LLM ΓöÇΓöÇ
+Institution: Plum Coulee Prairie View Elevator Museum
+Official website: http://www.museumsmanitoba.com/
+Province/City: Manitoba
+
+Contact people found:
+(none)
+
+Direct emails found: amm@mts.net, members@museumsmanitoba.com, training@museumsmanitoba.com, newsletter@museumsmanitoba.com, conservator@museumsmanitoba.com, database@museumsmanitoba.com, databaseIT@museumsmanitoba.com, director@museumsmanitoba.com
+Generic emails found: info@museumsmanitoba.com
+Phone: (204) 947-1782
+Extension: (none)
+Address: 2060 - 555 Main Street, Winnipeg, Manitoba Canada R3B 1C3
+
+Social links:
+- Facebook: https://www.facebook.com/tr
+- Instagram: (none)
+- X: @museumsmanitoba
+- YouTube: (none)
+
+About (short):
+This site contains a searchable list of our member museums and their upcoming events, a jobs page, training opportunities, available grants and where to find them, plus information on our Cultural Stewardship Program (CSP).
+Keywords: Manitoba,museum, Manitoba museums,artifacts,musuem,musuems,
+
+ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+  Test complete.
+ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+
